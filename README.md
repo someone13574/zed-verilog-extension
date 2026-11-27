@@ -20,7 +20,7 @@ Adds Verilog and SystemVerilog support for [Zed](https://zed.dev/).
 
 ## Language Servers
 
-This extension has four language servers: [Verible](https://github.com/chipsalliance/verible), [Veridian](https://github.com/vivekmalneedi/veridian), [slang-server](https://github.com/hudson-trading/slang-server), and [svls](https://github.com/dalance/svls). **By default, only `slang-server` is enabled**. To enable other language servers, add the following to your settings file:
+This extension has five language servers: [Verible](https://github.com/chipsalliance/verible), [Veridian](https://github.com/vivekmalneedi/veridian), [slang-server](https://github.com/hudson-trading/slang-server), [svls](https://github.com/dalance/svls), and [astli](https://github.com/fischeti/astli). **By default, only `slang-server` is enabled**. To enable other language servers, add the following to your settings file:
 
 ```jsonc
 "languages": {
@@ -38,6 +38,17 @@ Secondly, you can configure the veridian language server by creating a `veridian
 
 > [!NOTE]
 > Since this extension doesn't use the verible language server through veridian, verible specific settings in `veridian.yml` will not work.
+
+astli reads the design from an `astli.toml` at the project root if there is one, and finds the files itself otherwise. See the [astli documentation](https://astli.dev/) for its configuration.
+It fetches the dependencies a design lacks in the background; to never reach the network, pass it `--offline`:
+
+```jsonc
+"lsp": {
+  "astli": {
+    "binary": { "arguments": ["lsp", "--offline"] }
+  }
+}
+```
 
 > [!NOTE]
 > svls requires a `.svls.toml` file at your project root to enable linting.

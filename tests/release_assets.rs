@@ -5,7 +5,7 @@ use std::path::{Component, Path};
 use flate2::read::GzDecoder;
 use zed_extension_api::{Architecture, DownloadedFileType, Os};
 use zed_verilog_extension::language_server::{
-    slang::Slang, svls::Svls, verible::Verible, veridian::Veridian, LanguageServer,
+    astli::Astli, slang::Slang, svls::Svls, verible::Verible, veridian::Veridian, LanguageServer,
 };
 
 const ALL_PLATFORMS: &[(Os, Architecture)] = &[
@@ -40,6 +40,11 @@ fn veridian_release_assets() {
 #[test]
 fn svls_release_assets() {
     verify_release_assets::<Svls>();
+}
+
+#[test]
+fn astli_release_assets() {
+    verify_release_assets::<Astli>();
 }
 
 fn verify_release_assets<S: LanguageServer>() {

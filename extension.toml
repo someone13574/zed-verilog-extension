@@ -22,6 +22,10 @@ languages = ["Verilog", "SystemVerilog"]
 name = "svls"
 languages = ["Verilog", "SystemVerilog"]
 
+[language_servers.astli]
+name = "astli"
+languages = ["Verilog", "SystemVerilog"]
+
 [grammars.systemverilog]
 repository = "https://github.com/gmlarumbe/tree-sitter-systemverilog"
 commit = "e88937e66adc3ee7be0bfe40b7e937eafe4212bb"
