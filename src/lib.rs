@@ -1,5 +1,5 @@
 use language_server::{
-    slang::Slang, svls::Svls, verible::Verible, veridian::Veridian, LanguageServer,
+    astli::Astli, slang::Slang, svls::Svls, verible::Verible, veridian::Veridian, LanguageServer,
 };
 
 use zed::{LanguageServerId, Worktree};
@@ -12,6 +12,7 @@ struct VerilogExtension {
     veridian: Veridian,
     slang: Slang,
     svls: Svls,
+    astli: Astli,
 }
 
 impl zed::Extension for VerilogExtension {
@@ -24,6 +25,7 @@ impl zed::Extension for VerilogExtension {
             veridian: Default::default(),
             slang: Default::default(),
             svls: Default::default(),
+            astli: Default::default(),
         }
     }
 
@@ -63,6 +65,7 @@ impl zed::Extension for VerilogExtension {
                 args: Vec::new(),
                 env: Vec::new(),
             }),
+            Astli::LANGUAGE_SERVER_ID => self.astli.command(language_server_id, worktree),
             id => Err(format!("unknown language server `{id}`"))?,
         }
     }
